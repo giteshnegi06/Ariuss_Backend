@@ -1,0 +1,25 @@
+{
+  "name": "ariuss-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ariuss REST API: leads, franchise applications, products, site content. Swagger docs at /api/docs.",
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "seed": "node --env-file-if-exists=.env src/seed.js --reset"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1185.0",
+    "cors": "2.8.5",
+    "express": "5.1.0",
+    "jsonwebtoken": "9.0.2",
+    "multer": "^2.5.0",
+    "pg": "^8.23.1",
+    "sharp": "^0.35.6",
+    "swagger-ui-express": "5.0.1"
+  }
+}

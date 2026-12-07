@@ -1,0 +1,654 @@
+{
+ "config": {
+  "brand": "Ariuss",
+  "phone": "+91 98765 43210",
+  "whatsapp": "919876543210",
+  "email": "info@ariuss.in",
+  "dealerEmail": "franchise@ariuss.in",
+  "address": "Industrial Area, Bathinda, Punjab 151001",
+  "hours": "Mon – Sat · 10:00 – 19:00",
+  "instagram": "#",
+  "facebook": "#",
+  "youtube": "#",
+  "linkedin": "#"
+ },
+ "heroTitle": "Crafted to last.",
+ "categories": [
+  {
+   "key": "cp",
+   "name": "CP Fittings",
+   "short": "CP Fittings",
+   "tagline": "Precision-engineered faucets, showers & accessories.",
+   "intro": "Solid brass bodies, ceramic cartridges and a multi-layer chrome finish that stays brilliant for years. Every Ariuss CP fitting is pressure-tested before it leaves our facility.",
+   "hero": "https://images.unsplash.com/photo-1523413651479-597eb2da0ad6?auto=format&fit=crop&w=2000&q=72",
+   "tile": "https://images.unsplash.com/photo-1603825491103-bd638b1873b0?auto=format&fit=crop&w=1100&q=72",
+   "specs": [
+    [
+     "Solid brass",
+     "Lead-free body"
+    ],
+    [
+     "500,000",
+     "Cartridge cycles tested"
+    ],
+    [
+     "3 finishes",
+     "Chrome · Black · Gold"
+    ]
+   ],
+   "filterKey": "type",
+   "filterLabel": "Type",
+   "sort": 0
+  },
+  {
+   "key": "vanity",
+   "name": "Bathroom Vanities",
+   "short": "Vanities",
+   "tagline": "Waterproof vanities in PVC, engineered wood & HDHMR.",
+   "intro": "Moisture-proof carcasses, soft-close hardware and integrated basins — designed for Indian bathrooms where water, humidity and daily use are a given.",
+   "hero": "https://images.unsplash.com/photo-1595514535415-dae8580c416c?auto=format&fit=crop&w=2000&q=72",
+   "tile": "https://images.unsplash.com/photo-1595514535415-dae8580c416c?auto=format&fit=crop&w=1100&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.62&fp-z=1.15",
+   "specs": [
+    [
+     "100%",
+     "Waterproof PVC options"
+    ],
+    [
+     "Soft-close",
+     "Hinges & drawer runners"
+    ],
+    [
+     "18\"–48\"",
+     "Sizes for every space"
+    ]
+   ],
+   "filterKey": "material",
+   "filterLabel": "Material",
+   "sort": 1
+  },
+  {
+   "key": "mirror",
+   "name": "Mirror Cabinets",
+   "short": "Mirror Cabinets",
+   "tagline": "LED mirror cabinets with anti-fog & smart touch.",
+   "intro": "Concealed storage behind copper-free silver mirrors, with warm-to-cool LED lighting, defoggers and touch sensors that make every morning calmer.",
+   "hero": "https://images.unsplash.com/photo-1631889993959-41b4e9c6e3c5?auto=format&fit=crop&w=2000&q=72",
+   "tile": "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1100&q=72&crop=focalpoint&fp-x=0.55&fp-y=0.38&fp-z=1.25",
+   "specs": [
+    [
+     "3-tone",
+     "Warm · Neutral · Cool LED"
+    ],
+    [
+     "Anti-fog",
+     "Heated defogger pad"
+    ],
+    [
+     "IP44",
+     "Splash-rated electricals"
+    ]
+   ],
+   "filterKey": "material",
+   "filterLabel": "Body",
+   "sort": 2
+  }
+ ],
+ "products": [
+  {
+   "badge": "Bestseller",
+   "features": [
+    "Ceramic disc cartridge",
+    "Aerated flow",
+    "Flexible hoses included"
+   ],
+   "id": "arc-101",
+   "cat": "cp",
+   "series": "Aria",
+   "name": "Single-Lever Basin Mixer",
+   "code": "ARC-101",
+   "type": "Faucets",
+   "finishes": [
+    "Chrome",
+    "Matte Black",
+    "Brushed Gold"
+   ],
+   "size": "Spout 120 mm",
+   "img": "https://images.unsplash.com/photo-1523413651479-597eb2da0ad6?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.62&fp-y=0.42&fp-z=1.6",
+   "desc": "A soft-edged lever and slim cylindrical body — the everyday mixer, refined."
+  },
+  {
+   "badge": "",
+   "features": [
+    "For counter-top basins",
+    "Ceramic cartridge",
+    "Quick-fix installation"
+   ],
+   "id": "arc-102",
+   "cat": "cp",
+   "series": "Aria",
+   "name": "Tall Basin Mixer",
+   "code": "ARC-102",
+   "type": "Faucets",
+   "finishes": [
+    "Chrome",
+    "Matte Black"
+   ],
+   "size": "Height 310 mm",
+   "img": "https://images.unsplash.com/photo-1576698483491-8c43f0862543?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.62&fp-z=1.4",
+   "desc": "Extra height for vessel and counter-top basins, with a perfectly balanced lever."
+  },
+  {
+   "badge": "New",
+   "features": [
+    "Concealed body",
+    "Architectural profile",
+    "Wall-plate included"
+   ],
+   "id": "arc-205",
+   "cat": "cp",
+   "series": "Vertex",
+   "name": "Wall-Mounted Basin Mixer",
+   "code": "ARC-205",
+   "type": "Faucets",
+   "finishes": [
+    "Matte Black",
+    "Chrome"
+   ],
+   "size": "Spout 200 mm",
+   "img": "https://images.unsplash.com/photo-1603825491103-bd638b1873b0?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.62&fp-y=0.55&fp-z=1.3",
+   "desc": "A concealed-body spout that keeps the counter clear and the look architectural."
+  },
+  {
+   "badge": "",
+   "features": [
+    "Quarter-turn handle",
+    "Brass body",
+    "Aerator"
+   ],
+   "id": "arc-140",
+   "cat": "cp",
+   "series": "Vertex",
+   "name": "Pillar Cock",
+   "code": "ARC-140",
+   "type": "Faucets",
+   "finishes": [
+    "Brushed Gold",
+    "Chrome"
+   ],
+   "size": "Spout 110 mm",
+   "img": "https://images.unsplash.com/photo-1564540583246-934409427776?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.72&fp-y=0.62&fp-z=2.2",
+   "desc": "Warm brushed-gold detailing in a quarter-turn pillar cock."
+  },
+  {
+   "badge": "",
+   "features": [
+    "Anti-lime silicone nozzles",
+    "Ultra-slim 8 mm plate",
+    "Swivel ball joint"
+   ],
+   "id": "arc-310",
+   "cat": "cp",
+   "series": "Orbit",
+   "name": "Overhead Rain Shower 250 mm",
+   "code": "ARC-310",
+   "type": "Showers",
+   "finishes": [
+    "Chrome",
+    "Matte Black"
+   ],
+   "size": "Ø 250 mm",
+   "img": "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.35&fp-y=0.4&fp-z=1.6",
+   "desc": "An ultra-slim plate with self-cleaning nozzles for a wide, even rainfall."
+  },
+  {
+   "badge": "Premium",
+   "features": [
+    "38°C safety stop",
+    "3-function hand shower",
+    "Adjustable riser"
+   ],
+   "id": "arc-320",
+   "cat": "cp",
+   "series": "Solace",
+   "name": "Thermostatic Shower Set",
+   "code": "ARC-320",
+   "type": "Showers",
+   "finishes": [
+    "Chrome"
+   ],
+   "size": "Riser 1000 mm",
+   "img": "https://images.unsplash.com/photo-1631889993959-41b4e9c6e3c5?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.3&fp-y=0.5&fp-z=1.5",
+   "desc": "Set your temperature once — the thermostat holds it steady, every time."
+  },
+  {
+   "badge": "",
+   "features": [
+    "High-flow body",
+    "Universal concealed box",
+    "Square trim"
+   ],
+   "id": "arc-330",
+   "cat": "cp",
+   "series": "Lumen",
+   "name": "Concealed Diverter 3-Way",
+   "code": "ARC-330",
+   "type": "Showers",
+   "finishes": [
+    "Chrome",
+    "Matte Black",
+    "Brushed Gold"
+   ],
+   "size": "Plate 180 × 180 mm",
+   "img": "https://images.unsplash.com/photo-1629079447777-1e605162dc8d?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.62&fp-y=0.42&fp-z=1.7",
+   "desc": "One elegant plate to control the rain shower, hand shower and spout."
+  },
+  {
+   "badge": "",
+   "features": [
+    "ABS body, brass connector",
+    "Stainless-steel hose",
+    "Wall hook"
+   ],
+   "id": "arc-410",
+   "cat": "cp",
+   "series": "Orbit",
+   "name": "Health Faucet Set",
+   "code": "ARC-410",
+   "type": "Accessories",
+   "finishes": [
+    "Chrome",
+    "Matte Black"
+   ],
+   "size": "Hose 1.2 m",
+   "img": "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.7&fp-y=0.5&fp-z=1.6",
+   "desc": "Durable, comfortable and finished to match the rest of the Orbit family."
+  },
+  {
+   "badge": "",
+   "features": [
+    "Towel rail, ring & hook",
+    "Soap dish & tumbler",
+    "Concealed fixing"
+   ],
+   "id": "arc-500",
+   "cat": "cp",
+   "series": "Aria",
+   "name": "Bath Accessory Set · 5 pc",
+   "code": "ARC-500",
+   "type": "Accessories",
+   "finishes": [
+    "Chrome",
+    "Brushed Gold"
+   ],
+   "size": "5 pieces",
+   "img": "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.55&fp-y=0.62&fp-z=1.4",
+   "desc": "Towel rail, ring, robe hook, soap dish and tumbler — a complete, coordinated set."
+  },
+  {
+   "badge": "Bestseller",
+   "features": [
+    "100% waterproof PVC",
+    "Ceramic basin included",
+    "Soft-close drawer"
+   ],
+   "id": "avn-124",
+   "cat": "vanity",
+   "series": "Nova",
+   "name": "Wall-Hung Vanity 24\"",
+   "code": "AVN-124",
+   "material": "PVC",
+   "finishes": [
+    "Walnut",
+    "White"
+   ],
+   "size": "600 × 460 × 480 mm",
+   "img": "https://images.unsplash.com/photo-1595514535415-dae8580c416c?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.62&fp-z=1.3",
+   "desc": "A floating vanity with a single deep drawer and an integrated ceramic basin."
+  },
+  {
+   "badge": "",
+   "features": [
+    "100% waterproof PVC",
+    "Open niche + drawer",
+    "Termite-proof"
+   ],
+   "id": "avn-130",
+   "cat": "vanity",
+   "series": "Nova",
+   "name": "Wall-Hung Vanity 30\"",
+   "code": "AVN-130",
+   "material": "PVC",
+   "finishes": [
+    "Ivory Gloss",
+    "Walnut"
+   ],
+   "size": "760 × 460 × 500 mm",
+   "img": "https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.62&fp-y=0.62&fp-z=1.2",
+   "desc": "Open niche for towels, soft-close drawer for everything else."
+  },
+  {
+   "badge": "New",
+   "features": [
+    "HDHMR moisture-resistant core",
+    "Quartz-look top",
+    "Adjustable legs"
+   ],
+   "id": "avt-236",
+   "cat": "vanity",
+   "series": "Terra",
+   "name": "Floor-Standing Vanity 36\"",
+   "code": "AVT-236",
+   "material": "HDHMR",
+   "finishes": [
+    "Oak",
+    "Charcoal"
+   ],
+   "size": "910 × 500 × 850 mm",
+   "img": "https://images.unsplash.com/photo-1600488999585-e4364713b90a?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.45&fp-y=0.65&fp-z=1.3",
+   "desc": "Full-height storage with a quartz-look top and Shaker-inspired doors."
+  },
+  {
+   "badge": "Premium",
+   "features": [
+    "Twin basins",
+    "4 soft-close drawers",
+    "Anti-scratch laminate"
+   ],
+   "id": "avl-348",
+   "cat": "vanity",
+   "series": "Linea",
+   "name": "Double-Basin Vanity 48\"",
+   "code": "AVL-348",
+   "material": "HDHMR",
+   "finishes": [
+    "Charcoal",
+    "Oak"
+   ],
+   "size": "1220 × 500 × 520 mm",
+   "img": "https://images.unsplash.com/photo-1564540583246-934409427776?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.72&fp-z=1.15",
+   "desc": "Space for two, with matched drawers and twin basins for shared bathrooms."
+  },
+  {
+   "badge": "",
+   "features": [
+    "Moisture-sealed edges",
+    "Open lower shelf",
+    "Vessel basin ready"
+   ],
+   "id": "avs-430",
+   "cat": "vanity",
+   "series": "Strata",
+   "name": "Open-Shelf Vanity 30\"",
+   "code": "AVS-430",
+   "material": "Engineered Wood",
+   "finishes": [
+    "Natural Teak"
+   ],
+   "size": "760 × 480 × 520 mm",
+   "img": "https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.55&fp-y=0.75&fp-z=1.6",
+   "desc": "A warm teak finish with an airy open shelf — designed for vessel basins."
+  },
+  {
+   "badge": "",
+   "features": [
+    "Ideal for powder rooms",
+    "Waterproof PVC",
+    "Single door"
+   ],
+   "id": "ava-118",
+   "cat": "vanity",
+   "series": "Aura",
+   "name": "Compact Vanity 18\"",
+   "code": "AVA-118",
+   "material": "PVC",
+   "finishes": [
+    "White",
+    "Sage"
+   ],
+   "size": "460 × 360 × 450 mm",
+   "img": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.72&fp-y=0.62&fp-z=1.6",
+   "desc": "Small footprint, full function — for powder rooms and compact apartments."
+  },
+  {
+   "badge": "",
+   "features": [
+    "Fluted front panels",
+    "Hidden handle profile",
+    "Push-to-open"
+   ],
+   "id": "avl-342",
+   "cat": "vanity",
+   "series": "Linea",
+   "name": "Fluted Console Vanity 42\"",
+   "code": "AVL-342",
+   "material": "Engineered Wood",
+   "finishes": [
+    "Fluted Oak",
+    "Charcoal"
+   ],
+   "size": "1070 × 480 × 500 mm",
+   "img": "https://images.unsplash.com/photo-1595514535415-dae8580c416c?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.75&fp-z=1.8",
+   "desc": "Fluted fronts and a handleless profile for a quiet, tactile statement."
+  },
+  {
+   "badge": "",
+   "features": [
+    "Slim 380 mm depth",
+    "Floor-standing",
+    "Soft-close doors"
+   ],
+   "id": "avt-224",
+   "cat": "vanity",
+   "series": "Terra",
+   "name": "Slim Vanity 24\"",
+   "code": "AVT-224",
+   "material": "HDHMR",
+   "finishes": [
+    "Sage",
+    "White"
+   ],
+   "size": "600 × 380 × 820 mm",
+   "img": "https://images.unsplash.com/photo-1600488999585-e4364713b90a?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.3&fp-y=0.7&fp-z=1.7",
+   "desc": "Just 380 mm deep — full storage for narrow bathrooms."
+  },
+  {
+   "badge": "Bestseller",
+   "features": [
+    "Anti-fog",
+    "Touch sensor",
+    "3-tone LED"
+   ],
+   "id": "amh-2430",
+   "cat": "mirror",
+   "series": "Halo",
+   "name": "LED Mirror Cabinet 24 × 30\"",
+   "code": "AMH-2430",
+   "material": "PVC",
+   "finishes": [
+    "White"
+   ],
+   "size": "600 × 760 × 140 mm",
+   "img": "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.86&fp-y=0.36&fp-z=1.7",
+   "desc": "Single-door mirror cabinet with a soft LED halo and three adjustable shelves."
+  },
+  {
+   "badge": "",
+   "features": [
+    "Two doors",
+    "Internal power socket",
+    "Anti-fog"
+   ],
+   "id": "amh-3030",
+   "cat": "mirror",
+   "series": "Halo",
+   "name": "LED Mirror Cabinet 30 × 30\"",
+   "code": "AMH-3030",
+   "material": "PVC",
+   "finishes": [
+    "White",
+    "Black"
+   ],
+   "size": "760 × 760 × 140 mm",
+   "img": "https://images.unsplash.com/photo-1631889993959-41b4e9c6e3c5?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.7&fp-y=0.42&fp-z=1.5",
+   "desc": "Two mirrored doors, an internal socket for chargers, and generous storage."
+  },
+  {
+   "badge": "New",
+   "features": [
+    "Backlit glow",
+    "Dimmable",
+    "3-tone LED"
+   ],
+   "id": "aml-24r",
+   "cat": "mirror",
+   "series": "Lucent",
+   "name": "Round LED Mirror Ø 24\"",
+   "code": "AML-24R",
+   "material": "Aluminium",
+   "finishes": [
+    "Black",
+    "Brushed Gold"
+   ],
+   "size": "Ø 600 mm",
+   "img": "https://images.unsplash.com/photo-1576698483491-8c43f0862543?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.3&fp-z=1.5",
+   "desc": "A floating round mirror with a soft backlit glow and slim metal rim."
+  },
+  {
+   "badge": "Premium",
+   "features": [
+    "Three mirrored doors",
+    "Mirror-lined interior",
+    "Soft-close"
+   ],
+   "id": "amp-336",
+   "cat": "mirror",
+   "series": "Prism",
+   "name": "Triple-Door Mirror Cabinet 36\"",
+   "code": "AMP-336",
+   "material": "HDHMR",
+   "finishes": [
+    "Oak",
+    "White"
+   ],
+   "size": "910 × 700 × 150 mm",
+   "img": "https://images.unsplash.com/photo-1600488999585-e4364713b90a?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.7&fp-y=0.25&fp-z=1.6",
+   "desc": "Triple-door storage with mirror-lined interiors for multi-angle grooming."
+  },
+  {
+   "badge": "",
+   "features": [
+    "Edge-lit frame",
+    "Waterproof PVC body",
+    "Concealed hinges"
+   ],
+   "id": "ame-2430",
+   "cat": "mirror",
+   "series": "Edge",
+   "name": "Backlit Mirror Cabinet",
+   "code": "AME-2430",
+   "material": "PVC",
+   "finishes": [
+    "White",
+    "Charcoal"
+   ],
+   "size": "600 × 760 × 130 mm",
+   "img": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.82&fp-y=0.3&fp-z=1.7",
+   "desc": "A light-washed outline that makes the cabinet appear to float off the wall."
+  },
+  {
+   "badge": "",
+   "features": [
+    "Anti-fog",
+    "Touch dimmer",
+    "Vertical or horizontal"
+   ],
+   "id": "aml-2436",
+   "cat": "mirror",
+   "series": "Lucent",
+   "name": "Rectangle LED Mirror 24 × 36\"",
+   "code": "AML-2436",
+   "material": "Aluminium",
+   "finishes": [
+    "Silver",
+    "Black"
+   ],
+   "size": "600 × 900 mm",
+   "img": "https://images.unsplash.com/photo-1629079447777-1e605162dc8d?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.5&fp-y=0.3&fp-z=1.5",
+   "desc": "Clean rectangular LED mirror that can be hung portrait or landscape."
+  },
+  {
+   "badge": "",
+   "features": [
+    "Open bottom shelf",
+    "Arched mirror door",
+    "Moisture-sealed"
+   ],
+   "id": "ama-2428",
+   "cat": "mirror",
+   "series": "Arc",
+   "name": "Mirror Cabinet with Shelf",
+   "code": "AMA-2428",
+   "material": "Engineered Wood",
+   "finishes": [
+    "Walnut",
+    "Oak"
+   ],
+   "size": "600 × 700 × 160 mm",
+   "img": "https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.62&fp-y=0.25&fp-z=1.6",
+   "desc": "A softly arched door above an open shelf for everyday essentials."
+  },
+  {
+   "badge": "Smart",
+   "features": [
+    "Digital clock & temp",
+    "Bluetooth speaker",
+    "Defogger + sensor"
+   ],
+   "id": "amh-s30",
+   "cat": "mirror",
+   "series": "Halo",
+   "name": "Smart Mirror Cabinet",
+   "code": "AMH-S30",
+   "material": "PVC",
+   "finishes": [
+    "White",
+    "Black"
+   ],
+   "size": "760 × 760 × 150 mm",
+   "img": "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=900&q=72&crop=focalpoint&fp-x=0.82&fp-y=0.35&fp-z=1.7",
+   "desc": "Clock, temperature, Bluetooth audio and a defogger — all behind one touch."
+  }
+ ],
+ "slides": [
+  {
+   "video": "https://assets.mixkit.co/videos/22091/22091-720.mp4",
+   "poster": "https://images.unsplash.com/photo-1595514535415-dae8580c416c?auto=format&fit=crop&w=2200&q=75",
+   "alt": "Modern white basin with waterfall tap on a wooden vanity top"
+  },
+  {
+   "video": "https://assets.mixkit.co/videos/15735/15735-720.mp4",
+   "poster": "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=2200&q=75",
+   "alt": "Washing hands at a clean white wall-mounted basin"
+  },
+  {
+   "video": "https://assets.mixkit.co/videos/51178/51178-720.mp4",
+   "poster": "https://images.unsplash.com/photo-1564540583246-934409427776?auto=format&fit=crop&w=2200&q=75",
+   "alt": "Bathroom mirror with tiled wall"
+  }
+ ],
+ "swatches": {
+  "Chrome": "#d9dadc",
+  "Matte Black": "#1b1b1b",
+  "Brushed Gold": "#c7a46a",
+  "Walnut": "#6b4a33",
+  "Ivory Gloss": "#f1ece2",
+  "Oak": "#b8946a",
+  "Charcoal": "#3a3a3a",
+  "Natural Teak": "#9b6b42",
+  "White": "#f7f7f5",
+  "Fluted Oak": "#c19b70",
+  "Sage": "#9aa58f",
+  "Silver": "#c9ccd0",
+  "Black": "#1b1b1b"
+ }
+}
