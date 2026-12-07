@@ -168,7 +168,9 @@ slides.delete("/:id", async (req, res) => {
 });
 
 /* ---------------- settings ---------------- */
-export const SETTING_KEYS = ["brand", "heroTitle", "phone", "whatsapp", "email", "dealerEmail", "address", "hours", "instagram", "facebook", "youtube", "linkedin", "dealersPage"];
+export const SETTING_KEYS = ["brand", "heroTitle", "phone", "whatsapp", "email", "dealerEmail", "address", "hours", "instagram", "facebook", "youtube", "linkedin", "dealersPage",
+  // website search bar: rotating "Search for …" words and the Popular chips, one per line
+  "searchWords", "searchPopular"];
 
 settings.get("/", async (req, res) => res.json(await getSettings()));
 
@@ -176,7 +178,7 @@ settings.put("/", async (req, res) => {
   const b = req.body || {};
   await tx(async (c) => {
     for (const k of SETTING_KEYS.filter((k) => k in b))
-      await run("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value", [k, String(b[k] ?? "")], c);
+      await run("INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT (key) DO UPDATE SET value = excluded.value", [k, String(b[k] ?? "").slice(0, 2000)], c);
   });
   res.json(await getSettings());
 });
