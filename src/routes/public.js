@@ -1,5 +1,6 @@
 /* Unauthenticated endpoints the website itself calls. */
 import { Router } from "express";
+import crypto from "node:crypto";
 import { q, run, toProduct, toCategory, toSlide, getSettings } from "../db.js";
 import { SOURCES } from "./leads.js";
 import { emit, publicLive, onPublicChange } from "../events.js";
@@ -39,9 +40,13 @@ r.post("/leads", limit, async (req, res) => {
 /* Everything the site needs to render, in the same shape as assets/js/data.js, plus the dealers page.
    Built once and kept in memory until the admin changes something, so thousands of visitors
    refetching after a live update cost one set of database queries, not thousands. */
-let built = null; // Promise<{ json, version }>
-let version = Date.now();
-onPublicChange(() => { built = null; version = Date.now(); });
+let built = null; // Promise<catalogue> of the last good copy
+let builtAt = 0, pending = null, gen = 0;
+// edited here: drop the saved copy (and any build started before the edit)
+onPublicChange(() => { built = null; pending = null; gen++; });
+/* Hosts like Vercel run several copies of the API at once, and a change made through one copy doesn't
+   reach the others' memory. So a saved catalogue is reused for at most 5 seconds. */
+const MAX_AGE = 5000;
 
 async function buildCatalog() {
   const [s, cats, prods, slides, dealers] = await Promise.all([
@@ -53,8 +58,7 @@ async function buildCatalog() {
   ]);
   const { heroTitle, dealersPage, ...CONFIG } = s;
   const dealersOn = dealersPage !== "off";
-  return {
-    version,
+  const out = {
     CONFIG,
     heroTitle,
     CATEGORIES: Object.fromEntries(cats.map((c) => [c.key, toCategory(c)])),
@@ -62,11 +66,20 @@ async function buildCatalog() {
     HERO: slides.map(toSlide).map(({ video, poster, alt }) => ({ video, poster, alt })),
     DEALERS: { enabled: dealersOn, dealers: dealersOn ? dealers.map(publicDealer) : [] },
   };
+  // Same content = same version on every copy of the API, so browsers redraw only when something changed
+  return { version: crypto.createHash("sha1").update(JSON.stringify(out)).digest("hex").slice(0, 16), ...out };
 }
 const publicDealer = (r) => { const { email, lead_id, active, created_at, updated_at, ...d } = toDealer(r); return d; };
 export function getCatalog() {
-  if (!built) built = buildCatalog().catch((e) => { built = null; throw e; });
-  return built;
+  if (built && Date.now() - builtAt <= MAX_AGE) return built;
+  if (!pending) {
+    const g = gen;
+    pending = buildCatalog()
+      .then((d) => { if (g === gen) { built = Promise.resolve(d); builtAt = Date.now(); } return d; })
+      .finally(() => { if (g === gen) pending = null; });
+  }
+  // database hiccup: keep serving the last good copy if there is one
+  return pending.catch((e) => { if (built) return built; throw e; });
 }
 
 r.get("/catalog", async (req, res) => {
