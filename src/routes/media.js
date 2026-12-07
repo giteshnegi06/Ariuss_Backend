@@ -93,7 +93,8 @@ export async function releaseImage(url) {
   // only delete when nothing else still shows this photo
   const m = await one(`DELETE FROM media WHERE url = ? AND NOT EXISTS (
       SELECT 1 FROM products WHERE img = ? UNION ALL SELECT 1 FROM categories WHERE hero = ? OR tile = ?
-      UNION ALL SELECT 1 FROM hero_slides WHERE poster = ? UNION ALL SELECT 1 FROM dealers WHERE photo = ?) RETURNING srcset`, [url, url, url, url, url, url]);
+      UNION ALL SELECT 1 FROM hero_slides WHERE poster = ? UNION ALL SELECT 1 FROM dealers WHERE photo = ?
+      UNION ALL SELECT 1 FROM inspiration WHERE img = ?) RETURNING srcset`, [url, url, url, url, url, url, url]);
   if (m) deleteUrls(Object.values(JSON.parse(m.srcset || "{}")));
 }
 export async function swapImage(oldUrl, newUrl, owner) {

@@ -1,11 +1,12 @@
 /* Products, categories, hero slides and site settings: everything the website renders. */
 import { Router } from "express";
-import { q, one, run, tx, toProduct, toCategory, toSlide, getSettings, NOW, mediaJoin, mediaCols } from "../db.js";
+import { q, one, run, tx, toProduct, toCategory, toSlide, toInspo, getSettings, NOW, mediaJoin, mediaCols } from "../db.js";
 import { swapImage, releaseImage, useImage } from "./media.js";
 
 export const products = Router();
 export const categories = Router();
 export const slides = Router();
+export const inspiration = Router();
 export const settings = Router();
 
 const slug = (s) => String(s).toLowerCase().normalize("NFKD").replace(/[^\w\s-]/g, "").trim().replace(/[\s_]+/g, "-").replace(/-+/g, "-");
@@ -164,6 +165,45 @@ slides.delete("/:id", async (req, res) => {
   const { rows } = isId(req.params.id) ? await run("DELETE FROM hero_slides WHERE id = ? RETURNING poster", [Number(req.params.id)]) : { rows: [] };
   if (!rows.length) return res.status(404).json({ error: "Slide not found" });
   await releaseImage(rows[0].poster);
+  res.status(204).end();
+});
+
+/* ---------------- inspiration gallery (home page) ---------------- */
+export const INSPO_SQL = `SELECT i.*, ${mediaCols("m", "img")} FROM inspiration i ${mediaJoin("i.img", "m")}`;
+const allInspo = async () => (await q(`${INSPO_SQL} ORDER BY i.sort, i.id`)).map(toInspo);
+inspiration.get("/", async (req, res) => res.json(await allInspo()));
+
+inspiration.post("/", async (req, res) => {
+  const b = req.body || {};
+  if (!b.img) return res.status(400).json({ error: "Add a photo first" });
+  const sort = ((await one("SELECT MAX(sort) m FROM inspiration")).m ?? -1) + 1;
+  const { rows } = await run("INSERT INTO inspiration (img, alt, sort, active) VALUES (?, ?, ?, ?) RETURNING id",
+    [b.img, String(b.alt || "").slice(0, 200), sort, b.active !== false]);
+  await useImage(b.img, `inspiration:${rows[0].id}`);
+  res.status(201).json((await allInspo()).find((x) => x.id === rows[0].id));
+});
+
+inspiration.put("/order", async (req, res) => {
+  const ids = Array.isArray(req.body?.ids) ? req.body.ids.filter(isId).map(Number) : null;
+  if (!ids) return res.status(400).json({ error: "ids array is required" });
+  await tx(async (c) => { for (const [i, id] of ids.entries()) await run("UPDATE inspiration SET sort = ? WHERE id = ?", [i, id], c); });
+  res.json(await allInspo());
+});
+
+inspiration.put("/:id", async (req, res) => {
+  const cur = isId(req.params.id) && (await one("SELECT * FROM inspiration WHERE id = ?", [Number(req.params.id)]));
+  if (!cur) return res.status(404).json({ error: "Photo not found" });
+  const s = { ...toInspo(cur), ...req.body };
+  if (!s.img) return res.status(400).json({ error: "Add a photo first" });
+  await run("UPDATE inspiration SET img=?, alt=?, active=? WHERE id=?", [s.img, String(s.alt || "").slice(0, 200), !!s.active, cur.id]);
+  await swapImage(cur.img, s.img, `inspiration:${cur.id}`);
+  res.json((await allInspo()).find((x) => x.id === cur.id));
+});
+
+inspiration.delete("/:id", async (req, res) => {
+  const { rows } = isId(req.params.id) ? await run("DELETE FROM inspiration WHERE id = ? RETURNING img", [Number(req.params.id)]) : { rows: [] };
+  if (!rows.length) return res.status(404).json({ error: "Photo not found" });
+  await releaseImage(rows[0].img);
   res.status(204).end();
 });
 

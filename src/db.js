@@ -148,7 +148,25 @@ ALTER TABLE users ADD COLUMN IF NOT EXISTS token_version INTEGER NOT NULL DEFAUL
 ALTER TABLE categories ADD COLUMN IF NOT EXISTS options TEXT NOT NULL DEFAULT '[]';
 UPDATE categories SET options = '["Faucets","Showers","Accessories"]' WHERE key = 'cp' AND options = '[]';
 UPDATE categories SET options = '["PVC","Engineered Wood","HDHMR"]' WHERE key = 'vanity' AND options = '[]';
-UPDATE categories SET options = '["Aluminium","PVC","Engineered Wood"]' WHERE key = 'mirror' AND options = '[]';`);
+UPDATE categories SET options = '["Aluminium","PVC","Engineered Wood"]' WHERE key = 'mirror' AND options = '[]';
+-- home page "Inspiration" gallery (Admin → Site → Home hero)
+CREATE TABLE IF NOT EXISTS inspiration (
+  id SERIAL PRIMARY KEY,
+  img TEXT NOT NULL, alt TEXT DEFAULT '',
+  sort INTEGER NOT NULL DEFAULT 0,
+  active BOOLEAN NOT NULL DEFAULT TRUE
+);
+-- first run only: start with the photos the site already showed (a marker setting stops it coming back if all are deleted)
+INSERT INTO inspiration (img, alt, sort)
+SELECT * FROM (VALUES
+  ('https://images.unsplash.com/photo-1564540583246-934409427776?auto=format&fit=crop&w=1400&q=72', 'Marble bathroom with round gold mirrors', 0),
+  ('https://images.unsplash.com/photo-1600488999585-e4364713b90a?auto=format&fit=crop&w=900&q=72', 'Oak vanity with stone basin', 1),
+  ('https://images.unsplash.com/photo-1576698483491-8c43f0862543?auto=format&fit=crop&w=900&q=72', 'Round mirror over a white basin', 2),
+  ('https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=900&q=72', 'Walk-in shower with dark tiles', 3),
+  ('https://images.unsplash.com/photo-1625578324458-a106197ff141?auto=format&fit=crop&w=900&q=72', 'Bright bathroom with plants', 4)
+) v(img, alt, sort)
+WHERE NOT EXISTS (SELECT 1 FROM inspiration) AND NOT EXISTS (SELECT 1 FROM settings WHERE key = 'inspirationSeeded');
+INSERT INTO settings (key, value) VALUES ('inspirationSeeded', '1') ON CONFLICT (key) DO NOTHING;`);
 }
 
 /* An image column joined with its media row: { url, srcset, width, height, blur } or null. */
@@ -183,6 +201,7 @@ export const toDealer = (r) => r && ({
   lead_id: r.lead_id, active: !!r.active, created_at: r.created_at, updated_at: r.updated_at,
 });
 export const toSlide = (r) => r && ({ ...r, active: !!r.active });
+export const toInspo = (r) => r && ({ id: r.id, img: r.img, alt: r.alt || "", sort: r.sort, active: !!r.active, image: imageOf(r.img, r) });
 
 export const getSettings = async () => Object.fromEntries((await q("SELECT key, value FROM settings")).map((r) => [r.key, r.value]));
 

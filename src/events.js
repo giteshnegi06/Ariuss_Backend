@@ -22,7 +22,7 @@ const send = (set, type, data) => {
 export const emit = (type, data = {}) => send(admins, type, data);
 
 /* Topics the public website shows. Others (users, media, leads) stay admin-only. */
-const PUBLIC = new Set(["products", "categories", "slides", "settings", "dealers"]);
+const PUBLIC = new Set(["products", "categories", "slides", "settings", "dealers", "inspiration"]);
 
 /* Something was created/edited/deleted: tell admins, and visitors if the website shows it. */
 export function changed(topics, by) {

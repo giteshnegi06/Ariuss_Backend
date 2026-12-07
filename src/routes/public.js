@@ -4,9 +4,9 @@ import crypto from "node:crypto";
 import { q, run, toProduct, toCategory, toSlide, getSettings } from "../db.js";
 import { SOURCES } from "./leads.js";
 import { emit, publicLive, onPublicChange } from "../events.js";
-import { PRODUCT_SQL, CATEGORY_SQL } from "./catalog.js";
+import { PRODUCT_SQL, CATEGORY_SQL, INSPO_SQL } from "./catalog.js";
 import { DEALER_SQL } from "./dealers.js";
-import { toDealer } from "../db.js";
+import { toDealer, toInspo } from "../db.js";
 
 const r = Router();
 
@@ -49,14 +49,15 @@ onPublicChange(() => { built = null; pending = null; gen++; });
 const MAX_AGE = 5000;
 
 async function buildCatalog() {
-  const [s, cats, prods, slides, dealers] = await Promise.all([
+  const [s, cats, prods, slides, dealers, inspo] = await Promise.all([
     getSettings(),
     q(`${CATEGORY_SQL} ORDER BY c.sort, c.name`),
     q(`${PRODUCT_SQL} WHERE p.published ORDER BY p.sort, p.name`),
     q("SELECT * FROM hero_slides WHERE active ORDER BY sort, id"),
     q(`${DEALER_SQL} WHERE d.active ORDER BY d.state, d.city, d.name`),
+    q(`${INSPO_SQL} WHERE i.active ORDER BY i.sort, i.id`),
   ]);
-  const { heroTitle, dealersPage, ...CONFIG } = s;
+  const { heroTitle, dealersPage, inspirationSeeded, ...CONFIG } = s;
   const dealersOn = dealersPage !== "off";
   const out = {
     CONFIG,
@@ -64,6 +65,7 @@ async function buildCatalog() {
     CATEGORIES: Object.fromEntries(cats.map((c) => [c.key, toCategory(c)])),
     PRODUCTS: prods.map(toProduct).map(({ published, sort, created_at, updated_at, ...p }) => p),
     HERO: slides.map(toSlide).map(({ video, poster, alt }) => ({ video, poster, alt })),
+    INSPIRATION: inspo.map(toInspo).map(({ id, img, alt, image }) => ({ id, img, alt, image })),
     DEALERS: { enabled: dealersOn, dealers: dealersOn ? dealers.map(publicDealer) : [] },
   };
   // Same content = same version on every copy of the API, so browsers redraw only when something changed
